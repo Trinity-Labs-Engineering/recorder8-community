@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+sysroot="${RECORDER8_ARM64_SYSROOT:-${GROOVEBOX_ARM64_SYSROOT:-${ARM_SYSROOT:-${PI_SYSROOT:-/opt/pi-sysroot}}}}"
+pkg_config="$(command -v pkg-config)"
+
+if [[ ! -d "$sysroot/usr/include" ]]; then
+    echo "ARM64 sysroot not found at $sysroot" >&2
+    exit 1
+fi
+
+export PKG_CONFIG_DIR=""
+export PKG_CONFIG_SYSROOT_DIR="$sysroot"
+export PKG_CONFIG_LIBDIR="$sysroot/usr/lib/aarch64-linux-gnu/pkgconfig:$sysroot/usr/lib/pkgconfig:$sysroot/usr/share/pkgconfig:$sysroot/lib/aarch64-linux-gnu/pkgconfig:$sysroot/lib/pkgconfig"
+
+exec "$pkg_config" "$@"

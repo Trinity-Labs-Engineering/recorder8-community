@@ -1,0 +1,5 @@
+/build*/
+/.cache/
+*.wav
+*.mp3
+
